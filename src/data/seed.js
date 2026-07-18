@@ -132,6 +132,21 @@ export const DEVICE_CATALOG_SEED = [
   { id: "dv113", dongMay: "Toshiba", loaiLoi: "RO", gia: 1600000, nhom: "Lõi RO (cái)" },
 ];
 
+export const DONG_MAY_CATALOG_SEED = [
+  { id: "dm1", ten: "Kangaroo" },
+  { id: "dm2", ten: "Kangaroo xoắn" },
+  { id: "dm3", ten: "Kangaroo KG47" },
+  { id: "dm4", ten: "CNC" },
+  { id: "dm5", ten: "Kangaroo KG50" },
+  { id: "dm6", ten: "Karofi" },
+  { id: "dm7", ten: "Mutosi" },
+  { id: "dm8", ten: "Sunhouse" },
+  { id: "dm9", ten: "Korihome" },
+  { id: "dm10", ten: "AOSmith" },
+  { id: "dm11", ten: "Sanaky" },
+  { id: "dm12", ten: "Toshiba" },
+];
+
 export const MACHINE_CATALOG_SEED = [
   { id: "mc1", tenMay: "Máy lọc nước RO UltraPURE Sunhouse 11 lõi SHA76636KL", dongMay: "", ghiChu: "Chưa xác định danh mục lõi — cần bổ sung" },
   { id: "mc2", tenMay: "Máy lọc nước RO UltraPURE Sunhouse 11 lõi SHA8820KL", dongMay: "", ghiChu: "Chưa xác định danh mục lõi — cần bổ sung" },
@@ -295,6 +310,25 @@ export function seedData() {
       address: "Nhà ở xã hội BECAMEX Định Hòa (Block A 2 1), Đường D1, Khu phố 8, Phường Định Hòa, Thành phố Thủ Dầu Một, Tỉnh Bình Dương",
       area: "Bình Dương", saleId: "s3",
       may: [mayFromCatalog("Máy lọc nước 10 lõi Mutosi MP-S1001", ngayMuaThang5)],
+    },
+    {
+      id: "c10", name: "Trần Tuấn Dũng", maKH: "1098877665", hang: "REDSTAR",
+      phone: "0912345678",
+      address: "Tòa nhà The Landmark 81, Phường 22, Quận Bình Thạnh, TP.HCM",
+      area: "HCM", saleId: "s1",
+      may: [
+        { id: nextId("my"), tenMay: "Máy lọc nước Nano Geyser Ecotar 4", dongMay: "Geyser", ngayMua: "2025-01-15", history: [] }
+      ],
+    },
+    {
+      id: "c11", name: "Nguyễn Thị Phương", maKH: "1098877666", hang: "GOLD",
+      phone: "0987654321",
+      address: "Khu dân cư Him Lam, Tân Hưng, Quận 7, TP.HCM",
+      area: "HCM", saleId: "s2",
+      may: [
+        { id: nextId("my"), tenMay: "Máy lọc nước Coway P-300L", dongMay: "Coway", ngayMua: "2024-11-20", history: [] },
+        { id: nextId("my"), tenMay: "Máy lọc nước 10 lõi Mutosi MP-S1001", dongMay: "Mutosi", ngayMua: "2025-01-01", history: [] }
+      ],
     },
   ];
   const dispatchOrders = [];

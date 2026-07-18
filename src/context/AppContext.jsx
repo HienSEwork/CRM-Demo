@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useMemo } from 'react';
 import { 
   AREAS, TIERS, TIER_META, STATUS_META, GENERIC_LOI_TYPES, DISPATCH_STAGES,
-  SALES_SEED, KY_THUAT_SEED, DEVICE_CATALOG_SEED, PARTS_CATALOG_SEED, MACHINE_CATALOG_SEED, seedData
+  SALES_SEED, KY_THUAT_SEED, DEVICE_CATALOG_SEED, PARTS_CATALOG_SEED, MACHINE_CATALOG_SEED, DONG_MAY_CATALOG_SEED, seedData
 } from '../data/seed';
 import {
   toCSV, downloadCSV, parseCSV, readFileAsText,
@@ -20,6 +20,7 @@ export function AppProvider({ children }) {
   const [deviceCatalog, setDeviceCatalog] = useState(DEVICE_CATALOG_SEED);
   const [partsCatalog, setPartsCatalog] = useState(PARTS_CATALOG_SEED);
   const [machineCatalog, setMachineCatalog] = useState(MACHINE_CATALOG_SEED);
+  const [dongMayCatalog, setDongMayCatalog] = useState(DONG_MAY_CATALOG_SEED);
   const [page, setPage] = useState('customers');
 
   const [role, setRole] = useState('admin');
@@ -139,6 +140,10 @@ export function AppProvider({ children }) {
   const addMachine = (fields) => setMachineCatalog((ms) => [...ms, { id: nextId('mc'), ...fields }]);
   const renameMachine = (id, fields) => setMachineCatalog((ms) => ms.map((m) => (m.id === id ? { ...m, ...fields } : m)));
   const deleteMachine = (id) => setMachineCatalog((ms) => ms.filter((m) => m.id !== id));
+
+  const addDongMay = (ten) => setDongMayCatalog((ds) => [...ds, { id: nextId('dm'), ten }]);
+  const renameDongMay = (id, ten) => setDongMayCatalog((ds) => ds.map((d) => (d.id === id ? { ...d, ten } : d)));
+  const deleteDongMay = (id) => setDongMayCatalog((ds) => ds.filter((d) => d.id !== id));
 
   const addSale = (fields) => setSalesList((ls) => [...ls, { id: nextId('s'), ...fields }]);
   const renameSale = (id, fields) => setSalesList((ls) => ls.map((s) => (s.id === id ? { ...s, ...fields } : s)));
@@ -367,6 +372,21 @@ export function AppProvider({ children }) {
     if (newMachines.length > 0) setMachineCatalog((ms) => [...ms, ...newMachines]);
   };
 
+  const exportDongMay = () => {
+    const csv = toCSV(dongMayCatalog, [
+      { label: 'Tên dòng máy', value: (d) => d.ten },
+    ]);
+    downloadCSV('dong_may.csv', csv);
+  };
+  const importDongMay = async (file) => {
+    const text = await readFileAsText(file);
+    const rows = parseCSV(text).slice(1);
+    const newDongMay = rows
+      .filter((r) => r[0] && r[0].trim())
+      .map((r) => ({ id: nextId('dm'), ten: r[0].trim() }));
+    if (newDongMay.length > 0) setDongMayCatalog((ds) => [...ds, ...newDongMay]);
+  };
+
   const exportSales = () => {
     const csv = toCSV(salesList, [
       { label: 'Tên', value: (s) => s.name },
@@ -423,13 +443,14 @@ export function AppProvider({ children }) {
     canManageDevices, deviceCatalog, addDevice, renameDevice, deleteDevice, exportDevices, importDevices,
     partsCatalog, addPart, renamePart, deletePart, exportParts, importParts,
     machineCatalog, addMachine, renameMachine, deleteMachine, exportMachines, importMachines,
+    dongMayCatalog, addDongMay, renameDongMay, deleteDongMay, exportDongMay, importDongMay,
     dispatchFrom, dispatchTo, setDispatchFrom, setDispatchTo, DISPATCH_STAGES, filteredDispatchOrders,
     findCustomer, findMachine, canAdvanceOrder, canDeleteOrder, deleteDispatchOrder, canAssignTech, assignTech,
     techList, advanceStage, setCompletingOrder, historyFrom, historyTo, setHistoryFrom, setHistoryTo,
     billStats, filteredHistory, setHistoryDetail, exportBills, revenueBySale, setSaleDetailId, revenueByTech, setTechDetailId,
     addSale, renameSale, exportSales, importSales, saleRevenueMap, saleKpiFrom, saleKpiTo, setSaleKpiFrom, setSaleKpiTo,
     saleKpiFilterId, setSaleKpiFilterId, addTech, renameTech, exportTechs, importTechs, techRevenueMap, techKpiFrom,
-    techKpiTo, setTechKpiFrom, setTechKpiTo, techKpiFilterId, setTechKpiFilterId, customers, dispatchOrders,
+    techKpiTo, setTechKpiFrom, setTechKpiTo, techKpiFilterId, setTechKpiFilterId, customers, dispatchOrders, rows,
     page, setPage, currentSaleId, setCurrentSaleId, currentTechId, setCurrentTechId, currentTechName, currentSaleName,
     showForm, editing, detailCustomer, creatingDispatchFor, setCreatingDispatchFor, completingOrder, historyDetail,
     selectedSale, saleDetailId, selectedTech, techDetailId, selectedSaleHistory, selectedTechHistory,

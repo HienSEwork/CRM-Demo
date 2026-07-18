@@ -13,8 +13,14 @@ export function CustomersPage() {
     setHangFilter, customerDueFrom, customerDueTo, setCustomerDueFrom, 
     setCustomerDueTo, filtered, STATUS_META, setDetailId, 
     canReassignSale, reassignSale, salesList, deleteCustomer, 
-    AREAS, TIERS, TIER_META 
+    AREAS, TIERS, TIER_META, rows, machineCatalog
   } = useApp();
+
+  const unknownMachineCustomers = rows.filter(c => c.may?.some(m => !machineCatalog.some(mc => mc.tenMay === m.tenMay)));
+  const [unknownPage, setUnknownPage] = React.useState(1);
+  const itemsPerPage = 10;
+  const unknownPages = Math.ceil(unknownMachineCustomers.length / itemsPerPage);
+  const paginatedUnknown = unknownMachineCustomers.slice((unknownPage - 1) * itemsPerPage, unknownPage * itemsPerPage);
 
   return (
     <>
@@ -76,7 +82,7 @@ export function CustomersPage() {
         <DateRangeFilter label="Lọc theo hạn thay lõi:" from={customerDueFrom} to={customerDueTo} setFrom={setCustomerDueFrom} setTo={setCustomerDueTo} />
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+      <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden mb-8">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 border-b border-gray-200 text-gray-600">
             <tr>
@@ -141,6 +147,54 @@ export function CustomersPage() {
           </tbody>
         </table>
       </div>
+
+      {unknownMachineCustomers.length > 0 && (
+        <div className="mb-6">
+          <h2 className="text-lg font-medium text-gray-900 mb-3 flex items-center gap-2">
+            <AlertTriangle size={18} className="text-amber-500" /> Khách hàng có Thiết bị không tồn tại trong hệ thống
+          </h2>
+          <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+            <table className="w-full text-sm">
+              <thead className="bg-amber-50 border-b border-gray-200 text-gray-600">
+                <tr>
+                  <th className="text-left px-4 py-3 font-semibold">Khách hàng</th>
+                  <th className="text-left px-4 py-3 font-semibold">Thiết bị lỗi</th>
+                  <th className="text-left px-4 py-3 font-semibold">SĐT</th>
+                  <th className="text-left px-4 py-3 font-semibold">Sale phụ trách</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {paginatedUnknown.map((c) => {
+                  const unknownMachines = c.may?.filter(m => !machineCatalog.some(mc => mc.tenMay === m.tenMay)) || [];
+                  return (
+                    <tr key={c.id} className="hover:bg-amber-50/50 transition-colors align-top">
+                      <td className="px-4 py-3">
+                        <button onClick={() => setDetailId(c.id)} className="font-semibold text-gray-900 hover:text-blue-600 transition-colors">{c.name}</button>
+                      </td>
+                      <td className="px-4 py-3 text-red-600">
+                        {unknownMachines.map(m => m.tenMay).join(", ")}
+                      </td>
+                      <td className="px-4 py-3 text-gray-700">{c.phone}</td>
+                      <td className="px-4 py-3">
+                        <span className="text-sm text-gray-700">{salesList.find((s) => s.id === c.saleId)?.name || "Chưa phân công"}</span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            {unknownPages > 1 && (
+              <div className="px-4 py-3 border-t border-gray-200 bg-gray-50 flex items-center justify-between">
+                <span className="text-sm text-gray-500">Trang {unknownPage} / {unknownPages}</span>
+                <div className="flex gap-2">
+                  <button disabled={unknownPage === 1} onClick={() => setUnknownPage(p => p - 1)} className="px-3 py-1 bg-white border border-gray-300 rounded text-sm disabled:opacity-50">Trước</button>
+                  <button disabled={unknownPage === unknownPages} onClick={() => setUnknownPage(p => p + 1)} className="px-3 py-1 bg-white border border-gray-300 rounded text-sm disabled:opacity-50">Sau</button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </>
   );
 }

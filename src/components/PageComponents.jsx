@@ -1143,6 +1143,74 @@ export function LoiCatalogTable({ devices, onAdd, onRename, onDelete, onExport, 
   );
 }
 
+export function DongMayCatalogTable({ dongMay, onAdd, onRename, onDelete, onExport, onImport }) {
+  const [newTen, setNewTen] = useState("");
+  const [editingId, setEditingId] = useState(null);
+  const [editTen, setEditTen] = useState("");
+
+  return (
+    <>
+      <div className="flex justify-between items-start mb-1 gap-2 flex-wrap">
+        <h1 className="text-lg font-medium text-gray-900">Dòng máy</h1>
+        <div className="flex gap-2">
+          <ImportExportBar onExport={onExport} onImport={onImport} />
+        </div>
+      </div>
+      <p className="text-sm text-gray-500 mb-4">Danh sách các dòng máy (thương hiệu) để phân loại lõi lọc và máy lọc.</p>
+
+      <div className="flex gap-2 mb-4">
+        <input className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="Tên dòng máy, ví dụ: Kangaroo"
+          value={newTen} onChange={(e) => setNewTen(e.target.value)} />
+        <button disabled={!newTen.trim()}
+          onClick={() => { if (newTen.trim()) { onAdd(newTen.trim()); setNewTen(""); } }}
+          className="bg-gray-900 text-white rounded-lg px-3 text-sm disabled:opacity-40 flex items-center gap-1.5">
+          <Plus size={15} /> Thêm
+        </button>
+      </div>
+
+      <div className="border border-gray-200 rounded-lg overflow-hidden">
+        <table className="w-full text-sm">
+          <thead className="bg-gray-50 text-gray-500">
+            <tr>
+              <th className="text-left px-3 py-2 font-medium">Tên dòng máy</th>
+              <th className="text-left px-3 py-2 font-medium">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dongMay.map((d) => (
+              <tr key={d.id} className="border-t border-gray-100">
+                <td className="px-3 py-2">
+                  {editingId === d.id ? (
+                    <input autoFocus value={editTen} onChange={(e) => setEditTen(e.target.value)}
+                      className="border border-gray-300 rounded-md px-2 py-1 text-sm w-full" />
+                  ) : (
+                    <span className="flex items-center gap-2"><Settings size={14} className="text-gray-400" />{d.ten}</span>
+                  )}
+                </td>
+                <td className="px-3 py-2">
+                  <div className="flex gap-2">
+                    {editingId === d.id ? (
+                      <button onClick={() => { if (editTen.trim()) onRename(d.id, editTen.trim()); setEditingId(null); }}
+                        className="text-gray-400 hover:text-green-600"><Check size={15} /></button>
+                    ) : (
+                      <button onClick={() => { setEditingId(d.id); setEditTen(d.ten); }}
+                        className="text-gray-400 hover:text-gray-700"><Pencil size={15} /></button>
+                    )}
+                    <button onClick={() => onDelete(d.id)} className="text-gray-400 hover:text-red-600"><Trash2 size={15} /></button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+            {dongMay.length === 0 && (
+              <tr><td colSpan={2} className="text-center text-gray-400 py-6 text-sm">Chưa có dòng máy nào trong danh mục.</td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
 export function PartsCatalogTable({ parts, onAdd, onRename, onDelete, onExport, onImport }) {
   const [newTen, setNewTen] = useState("");
   const [newGia, setNewGia] = useState("");
@@ -1226,6 +1294,7 @@ export function DeviceManager({
   devices, onAddDevice, onRenameDevice, onDeleteDevice, onExportDevices, onImportDevices,
   parts, onAddPart, onRenamePart, onDeletePart, onExportParts, onImportParts,
   machines, onAddMachine, onRenameMachine, onDeleteMachine, onExportMachines, onImportMachines,
+  dongMayCatalog, onAddDongMay, onRenameDongMay, onDeleteDongMay, onExportDongMay, onImportDongMay,
 }) {
   const [tab, setTab] = useState("may");
   return (
@@ -1239,6 +1308,10 @@ export function DeviceManager({
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm ${tab === "loi" ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-700"}`}>
           <Package size={14} /> Lõi lọc
         </button>
+        <button onClick={() => setTab("dongmay")}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm ${tab === "dongmay" ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-700"}`}>
+          <Settings size={14} /> Dòng máy
+        </button>
         <button onClick={() => setTab("parts")}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm ${tab === "parts" ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-700"}`}>
           <Settings size={14} /> Linh phụ kiện
@@ -1251,6 +1324,10 @@ export function DeviceManager({
       {tab === "loi" && (
         <LoiCatalogTable devices={devices} onAdd={onAddDevice} onRename={onRenameDevice} onDelete={onDeleteDevice}
           onExport={onExportDevices} onImport={onImportDevices} />
+      )}
+      {tab === "dongmay" && (
+        <DongMayCatalogTable dongMay={dongMayCatalog} onAdd={onAddDongMay} onRename={onRenameDongMay} onDelete={onDeleteDongMay}
+          onExport={onExportDongMay} onImport={onImportDongMay} />
       )}
       {tab === "parts" && (
         <PartsCatalogTable parts={parts} onAdd={onAddPart} onRename={onRenamePart} onDelete={onDeletePart}

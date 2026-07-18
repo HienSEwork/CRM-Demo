@@ -5,7 +5,7 @@ import { ImportExportBar } from '../components/ui/ImportExportBar';
 import { DateRangeFilter } from '../components/ui/DateRangeFilter';
 
 export function HistoryPage() {
-  const { exportBills, historyFrom, historyTo, setHistoryFrom, setHistoryTo, billStats, filteredHistory, setHistoryDetail } = useApp();
+  const { exportBills, historyFrom, historyTo, setHistoryFrom, setHistoryTo, billStats, filteredHistory, setHistoryDetail, revenueBySale, revenueByTech } = useApp();
 
   return (
     <>
@@ -68,6 +68,58 @@ export function HistoryPage() {
                   )}
                 </tbody>
               </table>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+              <div>
+                <p className="text-sm font-medium text-gray-900 mb-3 flex items-center gap-1.5"><ClipboardList size={16} className="text-gray-400" />Doanh số theo Sale (Tính lương)</p>
+                <div className="border border-gray-200 rounded-lg overflow-hidden">
+                  <table className="w-full text-sm">
+                    <thead className="bg-gray-50 text-gray-500">
+                      <tr>
+                        <th className="text-left px-3 py-2 font-medium">Sale</th>
+                        <th className="text-left px-3 py-2 font-medium text-center">Số HĐ</th>
+                        <th className="text-right px-3 py-2 font-medium">Tổng thanh toán</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {revenueBySale.map((r, i) => (
+                        <tr key={i} className="border-t border-gray-100 hover:bg-gray-50">
+                          <td className="px-3 py-2 text-gray-900">{r.ten}</td>
+                          <td className="px-3 py-2 text-gray-600 text-center">{r.count}</td>
+                          <td className="px-3 py-2 text-gray-900 font-medium text-right">{r.total.toLocaleString("vi-VN")} đ</td>
+                        </tr>
+                      ))}
+                      {revenueBySale.length === 0 && <tr><td colSpan={3} className="text-center text-gray-400 py-4 text-sm">Chưa có dữ liệu</td></tr>}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              
+              <div>
+                <p className="text-sm font-medium text-gray-900 mb-3 flex items-center gap-1.5"><ClipboardList size={16} className="text-gray-400" />Doanh số theo Kỹ thuật viên</p>
+                <div className="border border-gray-200 rounded-lg overflow-hidden">
+                  <table className="w-full text-sm">
+                    <thead className="bg-gray-50 text-gray-500">
+                      <tr>
+                        <th className="text-left px-3 py-2 font-medium">Kỹ thuật viên</th>
+                        <th className="text-left px-3 py-2 font-medium text-center">Số HĐ</th>
+                        <th className="text-right px-3 py-2 font-medium">Tổng thanh toán</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {revenueByTech.map((r, i) => (
+                        <tr key={i} className="border-t border-gray-100 hover:bg-gray-50">
+                          <td className="px-3 py-2 text-gray-900">{r.ten}</td>
+                          <td className="px-3 py-2 text-gray-600 text-center">{r.count}</td>
+                          <td className="px-3 py-2 text-gray-900 font-medium text-right">{r.total.toLocaleString("vi-VN")} đ</td>
+                        </tr>
+                      ))}
+                      {revenueByTech.length === 0 && <tr><td colSpan={3} className="text-center text-gray-400 py-4 text-sm">Chưa có dữ liệu</td></tr>}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
     </>
   );
