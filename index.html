@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AquaCare CRM</title>
+    <meta name="description" content="Hệ thống CRM quản lý khách hàng, điều phối kỹ thuật và hóa đơn cho AquaCare" />
+    <style>
+      /* Inline loading skeleton — renders INSTANTLY before any JS loads */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: Inter, system-ui, -apple-system, sans-serif; background: #f8fafc; }
+
+      #app-loading {
+        display: flex;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      /* Sidebar skeleton */
+      #app-loading-sidebar {
+        width: 208px;
+        flex-shrink: 0;
+        border-right: 1px solid #f1f5f9;
+        padding: 16px 12px;
+        background: #fff;
+      }
+
+      /* Main content skeleton */
+      #app-loading-main {
+        flex: 1;
+        padding: 32px;
+        overflow: hidden;
+      }
+
+      .sk-line {
+        border-radius: 6px;
+        background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.4s infinite;
+      }
+      @keyframes shimmer {
+        0%   { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+
+      .sk-logo { height: 28px; width: 130px; margin-bottom: 20px; }
+      .sk-nav  { height: 32px; border-radius: 8px; margin-bottom: 6px; }
+      .sk-nav.w60 { width: 60%; }
+      .sk-nav.w80 { width: 80%; }
+      .sk-nav.w70 { width: 70%; }
+      .sk-nav.w90 { width: 90%; }
+      .sk-nav.w50 { width: 50%; }
+
+      .sk-title { height: 30px; width: 260px; margin-bottom: 10px; }
+      .sk-sub   { height: 14px; width: 380px; margin-bottom: 32px; }
+
+      .sk-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+      .sk-card  { height: 80px; border-radius: 12px; }
+
+      .sk-table-head { height: 44px; border-radius: 10px 10px 0 0; margin-bottom: 2px; }
+      .sk-row        { height: 52px; margin-bottom: 2px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <!-- Instant skeleton shown before React hydrates -->
+    <div id="app-loading" aria-hidden="true">
+      <div id="app-loading-sidebar">
+        <div class="sk-line sk-logo"></div>
+        <div class="sk-line sk-nav w90"></div>
+        <div class="sk-line sk-nav w80"></div>
+        <div class="sk-line sk-nav w70"></div>
+        <div class="sk-line sk-nav w90"></div>
+        <div class="sk-line sk-nav w60"></div>
+        <div class="sk-line sk-nav w80"></div>
+        <div class="sk-line sk-nav w50"></div>
+      </div>
+      <div id="app-loading-main">
+        <div class="sk-line sk-title"></div>
+        <div class="sk-line sk-sub"></div>
+        <div class="sk-cards">
+          <div class="sk-line sk-card"></div>
+          <div class="sk-line sk-card"></div>
+          <div class="sk-line sk-card"></div>
+          <div class="sk-line sk-card"></div>
+        </div>
+        <div class="sk-line sk-table-head"></div>
+        <div class="sk-line sk-row"></div>
+        <div class="sk-line sk-row"></div>
+        <div class="sk-line sk-row"></div>
+        <div class="sk-line sk-row"></div>
+        <div class="sk-line sk-row"></div>
+        <div class="sk-line sk-row"></div>
+      </div>
+    </div>
+
+    <!-- React mounts here; skeleton is hidden as soon as React renders -->
+    <div id="root"></div>
+
+    <script>
+      // Hide skeleton as soon as React finishes first paint
+      (function() {
+        var observer = new MutationObserver(function() {
+          var root = document.getElementById('root');
+          if (root && root.firstChild) {
+            var el = document.getElementById('app-loading');
+            if (el) el.style.display = 'none';
+            observer.disconnect();
+          }
+        });
+        observer.observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
+      })();
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

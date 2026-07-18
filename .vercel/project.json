@@ -1,0 +1,16 @@
+{
+  "projectId": "prj_O499tGaqryfzN0BGVmF7EdgCAONL",
+  "orgId": "team_Omj4YD3kdVBueQVK8QqEeHMp",
+  "projectName": "crm-demo",
+  "settings": {
+    "createdAt": 1784353848972,
+    "framework": null,
+    "devCommand": null,
+    "installCommand": null,
+    "buildCommand": null,
+    "outputDirectory": null,
+    "rootDirectory": null,
+    "directoryListing": false,
+    "nodeVersion": "24.x"
+  }
+}
